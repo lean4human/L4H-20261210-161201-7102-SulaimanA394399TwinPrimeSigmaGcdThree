@@ -24,6 +24,30 @@
           "value": "该猜想刻画了与自身正因数之和的最大公因数为三的孪生素数平均数必须具有的算术形式。"
         }
       },
+      "review": {
+        "boundary_cases": "Nat subtraction below k = 1 is truncated, but k = 0, 1, 2 cannot satisfy lower-neighbor primality. At k = 3 the upper neighbor fails primality, and at k = 4 the gcd condition fails.",
+        "correspondence": {
+          "conclusion": "Each such natural k admits a natural m with k equal to two times m squared. The conclusion is the forward implication for every term of A394399.",
+          "correspondence": "The frozen README and Target.lean agree with the OEIS NAME, COMMENTS and PROG definitions and implication, and the actual English and Chinese submissions agree with them term by term.",
+          "definitions": "Prime neighbors characterize the mean of a twin-prime pair. sigma 1 k is the sum of positive divisors and Nat.gcd is their ordinary natural-number greatest common divisor with k.",
+          "hypotheses": "The antecedent requires k−1 and k+1 to be prime and gcd(k, sigma(k)) to equal exactly three. No computation bound is part of the source conjecture.",
+          "reviewer": "site-review-YcvLBoo03UI2-sEeH3mle5RrTPMGRzqhDJJLJZyzky8",
+          "scope": "The registered target is the complete COMMENTS conjecture. The CROSSREFS conjectural equality requires an extra reverse inclusion, and the Trureturing archive explicitly raises a separate infinitude question. Those are distinct from the full fixed result for COMMENTS.",
+          "source_statement": "OEIS A394399 COMMENTS line 200 says “Conjecture: all terms are of the form 2*m^2 (twice a perfect square; A001105).” NAME line 131 and PROG line 286 define membership."
+        },
+        "dependencies": "Target.lean imports Mathlib and opens ArithmeticFunction. Its full proposition matches the fixed upstream claim at line 38 under revision 5c944556f920f3b2806b458e82866ad0544e7b5b. Server elaboration and repository CI will verify the formal import.",
+        "domains": "The sequence consists of positive integers. The formal universal quantifier ranges over ℕ, with the lower-neighbor prime premise forcing k ≥ 3. The square witness is natural and necessarily positive in any admissible instance.",
+        "evidence": {
+          "audit_sha256": "cb7acc9957c1d44bc196ed473991abedd0271ea3d5aa82d1833449d0d5cd85ef",
+          "owner_pull_request": 1,
+          "proposal_sha256": "f421d6a1ffd7ceb2b5dd7f3e2d30ce46a919eee750b1f72c56cf4f8ccee2c401"
+        },
+        "nonvacuity": "OEIS EXAMPLE line 248 gives k = 18, divisor sum 39, gcd three and m = 3. The two neighbors 17 and 19 are prime, so the premises are actually satisfiable.",
+        "preparer": "site-publication-7e3881f77d024e937a7f032d9cc49c939b0b2cd8",
+        "reviewer": "site-review-YcvLBoo03UI2-sEeH3mle5RrTPMGRzqhDJJLJZyzky8",
+        "source_sha256": "331c2adb5cc7157b8e4efdc78843b1e06431eec4255731b1e5f914711dc5b4ae",
+        "target_digest": "f6f9acfcd207cee369bf87b328e70eef7e6b17719e75ca0e9a028c737d2d54f3"
+      },
       "source": {
         "authors": [
           "Aied Sulaiman"
@@ -34,7 +58,7 @@
         "revision": "7e3881f77d024e937a7f032d9cc49c939b0b2cd8",
         "sha256": "331c2adb5cc7157b8e4efdc78843b1e06431eec4255731b1e5f914711dc5b4ae"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "f6f9acfcd207cee369bf87b328e70eef7e6b17719e75ca0e9a028c737d2d54f3"
     }
   }
