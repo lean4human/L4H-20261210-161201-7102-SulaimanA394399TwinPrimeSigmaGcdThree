@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-161201-7102-SulaimanA394399TwinPrimeSigmaGcdThree",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $\\sigma(k)=\\sum_{d\\mid k,\\ d>0}d$ be the sum of the positive divisors of $k$. Prove the conjecture that for every natural number $k$ such that $k-1$ and $k+1$ are both prime and $\\gcd(k,\\sigma(k))=3$, there exists a natural number $m$ with $k=2m^2$.",
+          "title": "OEIS A394399 conjecture that twin-prime averages with divisor-sum gcd three are twice a square",
+          "value": "The conjecture determines a necessary arithmetic shape of each twin-prime average whose greatest common divisor with its divisor sum is three."
+        },
+        "zh": {
+          "statement": "设 $\\sigma(k)=\\sum_{d\\mid k,\\ d>0}d$ 为 $k$ 的正因数之和。证明以下猜想：对任意自然数 $k$，若 $k-1$ 和 $k+1$ 都是素数，且 $\\gcd(k,\\sigma(k))=3$，则存在自然数 $m$ 使得 $k=2m^2$。",
+          "title": "OEIS A394399 关于与因数和的最大公因数为三的孪生素数平均数的二倍平方数猜想",
+          "value": "该猜想刻画了与自身正因数之和的最大公因数为三的孪生素数平均数必须具有的算术形式。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Aied Sulaiman"
+        ],
+        "locator": "A394399, COMMENTS (%C), “Conjecture: all terms are of the form 2*m^2 (twice a perfect square; A001105).” NAME and PROG (Python) define the terms. AUTHOR credits Aied Sulaiman, 24 April 2026.",
+        "path": "README.md",
+        "prior_credit": "Aied Sulaiman is credited as the author of OEIS A394399. The fixed Trureturing theorem D5.S3.Arith.Robin.TwinPrimeSigmaGcdThreeTwiceSquare.result proves the full universal implication in COMMENTS.",
+        "revision": "7e3881f77d024e937a7f032d9cc49c939b0b2cd8",
+        "sha256": "331c2adb5cc7157b8e4efdc78843b1e06431eec4255731b1e5f914711dc5b4ae"
+      },
+      "state": "preparing",
+      "target_digest": "f6f9acfcd207cee369bf87b328e70eef7e6b17719e75ca0e9a028c737d2d54f3"
+    }
+  }
 }
