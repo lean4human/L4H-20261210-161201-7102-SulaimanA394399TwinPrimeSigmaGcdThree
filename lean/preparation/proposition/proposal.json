@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $\\sigma(k)=\\sum_{d\\mid k,\\ d>0}d$ be the sum of the positive divisors of $k$.",
+      "id": "divisor-sum",
+      "lean_fragment": "sigma 1 k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for every natural number $k$ such that $k-1$ and $k+1$ are both prime",
+      "id": "twin-prime-membership",
+      "lean_fragment": "∀ k : ℕ, (k - 1).Prime → (k + 1).Prime →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "and $\\gcd(k,\\sigma(k))=3$",
+      "id": "gcd-three",
+      "lean_fragment": "Nat.gcd k (sigma 1 k) = 3 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "there exists a natural number $m$ with $k=2m^2$.",
+      "id": "twice-square",
+      "lean_fragment": "∃ m : ℕ, k = 2 * m ^ 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The prime hypotheses force $k\\ge 3$, so the positive-divisor sum is well defined and natural-number subtraction agrees with ordinary subtraction in every admissible case.",
+      "id": "boundary",
+      "lean_fragment": "(k - 1).Prime → (k + 1).Prime →",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-7e3881f77d024e937a7f032d9cc49c939b0b2cd8",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition expresses the entire COMMENTS conjecture for every natural number k using the three membership conditions in NAME and PROG. The fixed Trureturing result proves that implication in full, including small admissible centers. The conjectural intersection and the archive infinitude question have additional obligations beyond this goal.",
+      "credit": "The OEIS AUTHOR field credits Aied Sulaiman on 24 April 2026. The COMMENTS text carries no separate signature or explicit addition date. The entry is the source of the conjecture, and Trureturing is credited for the full Lean result at the specified fixed revision. The supplied evidence establishes the entry attribution and its recorded year.",
+      "motivation": "OEIS A394399 singles out averages of twin prime pairs whose gcd with their positive-divisor sum is three. Its COMMENTS conjecture gives a necessary square shape for every such term, relating primality, divisor sums and the sequence A001105.",
+      "statement": "Let $\\sigma(k)=\\sum_{d\\mid k,\\ d>0}d$ be the sum of the positive divisors of $k$. Prove the conjecture that for every natural number $k$ such that $k-1$ and $k+1$ are both prime and $\\gcd(k,\\sigma(k))=3$, there exists a natural number $m$ with $k=2m^2$.",
+      "title": "OEIS A394399 conjecture that twin-prime averages with divisor-sum gcd three are twice a square"
+    },
+    "zh": {
+      "contribution": "冻结目标用 NAME 和 PROG 给出的三项成员条件完整表达 COMMENTS 的全称猜想。固定版本的 Trureturing 声明给出了该蕴含式的完整证明，覆盖小数值边界。交集猜想的反向包含和档案中的无穷性问题另有证明义务。",
+      "credit": "OEIS 的 AUTHOR 栏署名 Aied Sulaiman，日期为 2026 年 4 月 24 日。COMMENTS 未另署名或标明加入日期，故归属以条目署名和原文年份为据。Trureturing 的完整形式化解答另以固定提交和声明明确归功。",
+      "motivation": "OEIS A394399 选出与其正因数之和的最大公因数恰为三的孪生素数平均数。COMMENTS 的猜想断言每一项都具有完全平方数两倍的形式，把素性、因数和及数列 A001105 联系起来。",
+      "statement": "设 $\\sigma(k)=\\sum_{d\\mid k,\\ d>0}d$ 为 $k$ 的正因数之和。证明以下猜想：对任意自然数 $k$，若 $k-1$ 和 $k+1$ 都是素数，且 $\\gcd(k,\\sigma(k))=3$，则存在自然数 $m$ 使得 $k=2m^2$。",
+      "title": "OEIS A394399 关于与因数和的最大公因数为三的孪生素数平均数的二倍平方数猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-161201-7102-SulaimanA394399TwinPrimeSigmaGcdThree",
+  "review_scope": {
+    "boundary_cases": "Nat subtraction below k = 1 is truncated, but k = 0, 1, 2 cannot satisfy lower-neighbor primality. At k = 3 the upper neighbor fails primality, and at k = 4 the gcd condition fails.",
+    "correspondence": {
+      "conclusion": "Each such natural k admits a natural m with k equal to two times m squared. The conclusion is the forward implication for every term of A394399.",
+      "correspondence": "The frozen README and Target.lean agree with the OEIS NAME, COMMENTS and PROG definitions and implication, and the actual English and Chinese submissions agree with them term by term.",
+      "definitions": "Prime neighbors characterize the mean of a twin-prime pair. sigma 1 k is the sum of positive divisors and Nat.gcd is their ordinary natural-number greatest common divisor with k.",
+      "hypotheses": "The antecedent requires k−1 and k+1 to be prime and gcd(k, sigma(k)) to equal exactly three. No computation bound is part of the source conjecture.",
+      "reviewer": "site-review-YcvLBoo03UI2-sEeH3mle5RrTPMGRzqhDJJLJZyzky8",
+      "scope": "The registered target is the complete COMMENTS conjecture. The CROSSREFS conjectural equality requires an extra reverse inclusion, and the Trureturing archive explicitly raises a separate infinitude question. Those are distinct from the full fixed result for COMMENTS.",
+      "source_statement": "OEIS A394399 COMMENTS line 200 says “Conjecture: all terms are of the form 2*m^2 (twice a perfect square; A001105).” NAME line 131 and PROG line 286 define membership."
+    },
+    "dependencies": "Target.lean imports Mathlib and opens ArithmeticFunction. Its full proposition matches the fixed upstream claim at line 38 under revision 5c944556f920f3b2806b458e82866ad0544e7b5b. Server elaboration and repository CI will verify the formal import.",
+    "domains": "The sequence consists of positive integers. The formal universal quantifier ranges over ℕ, with the lower-neighbor prime premise forcing k ≥ 3. The square witness is natural and necessarily positive in any admissible instance.",
+    "nonvacuity": "OEIS EXAMPLE line 248 gives k = 18, divisor sum 39, gcd three and m = 3. The two neighbors 17 and 19 are prime, so the premises are actually satisfiable.",
+    "preparer": "site-publication-7e3881f77d024e937a7f032d9cc49c939b0b2cd8",
+    "reviewer": "site-review-YcvLBoo03UI2-sEeH3mle5RrTPMGRzqhDJJLJZyzky8",
+    "source_sha256": "331c2adb5cc7157b8e4efdc78843b1e06431eec4255731b1e5f914711dc5b4ae",
+    "target_digest": "f6f9acfcd207cee369bf87b328e70eef7e6b17719e75ca0e9a028c737d2d54f3"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Aied Sulaiman"
+    ],
+    "locator": "A394399, COMMENTS (%C), “Conjecture: all terms are of the form 2*m^2 (twice a perfect square; A001105).” NAME and PROG (Python) define the terms. AUTHOR credits Aied Sulaiman, 24 April 2026.",
+    "path": "README.md",
+    "prior_credit": "Aied Sulaiman is credited as the author of OEIS A394399. The fixed Trureturing theorem D5.S3.Arith.Robin.TwinPrimeSigmaGcdThreeTwiceSquare.result proves the full universal implication in COMMENTS.",
+    "revision": "7e3881f77d024e937a7f032d9cc49c939b0b2cd8",
+    "sha256": "331c2adb5cc7157b8e4efdc78843b1e06431eec4255731b1e5f914711dc5b4ae"
+  },
+  "source_digest": "331c2adb5cc7157b8e4efdc78843b1e06431eec4255731b1e5f914711dc5b4ae",
+  "sources": {
+    "README.md": {
+      "sha256": "331c2adb5cc7157b8e4efdc78843b1e06431eec4255731b1e5f914711dc5b4ae"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen ArithmeticFunction\n\ndef wishpool_target_prop : Prop :=\n  ∀ k : ℕ, (k - 1).Prime → (k + 1).Prime →\n    Nat.gcd k (sigma 1 k) = 3 → ∃ m : ℕ, k = 2 * m ^ 2\n",
+    "state": "preparing",
+    "target_digest": "f6f9acfcd207cee369bf87b328e70eef7e6b17719e75ca0e9a028c737d2d54f3"
+  },
+  "target_id": "proposition"
+}
