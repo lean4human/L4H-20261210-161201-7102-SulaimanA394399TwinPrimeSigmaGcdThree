@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "For k ≥ 3 forced by (k - 1).Prime, the sum is genuinely over positive divisors of a positive integer. Mathlib sigma at zero never affects a qualifying center.",
+      "clause": "divisor-sum",
+      "conclusion": "This definition is exactly the input of the gcd filter in the universal implication and adds no independent requirement to the twice-square conclusion.",
+      "definitions": "The finite sum of positive divisors from NAME and the PROG divisor_sigma(k) is Mathlib ArithmeticFunction.sigma 1 k, the sum of first powers of the positive divisors of k.",
+      "dependencies": "The target imports Mathlib and opens ArithmeticFunction for sigma. Its natural-valued sigma at exponent one is the same classical divisor-sum function invoked by the OEIS Python program.",
+      "hypotheses": "The sum is used inside Nat.gcd k (sigma 1 k) = 3, under both neighbor primality hypotheses, so it is evaluated on a positive natural k.",
+      "nonvacuity": "The original EXAMPLE at line 248 explicitly uses sigma(18) = 39 and gcd(18,39) = 3, with both neighbors 17 and 19 prime.",
+      "quantifiers": "For each universally quantified natural center k, the divisor sum ranges over all its positive divisors d by the definition of sigma, with no restriction on divisors other than positivity and divisibility.",
+      "scope_and_credit": "OEIS NAME, PROG and EXAMPLE specify this sum for the Aied Sulaiman entry. The Trureturing claim at line 38 uses exactly the same sigma 1 k expression.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For natural k = 0, 1 or 2 the lower neighbor is 0 or 1, which is not prime. Any k meeting the first premise has k ≥ 3 and ordinary subtraction agrees with Nat subtraction.",
+      "clause": "twin-prime-membership",
+      "conclusion": "These premises, together with the subsequent exact gcd filter, are the full membership conditions sufficient for the requested twice-square implication.",
+      "definitions": "The arithmetic mean of a twin prime pair whose difference is two has immediate neighbors k−1 and k+1, matching the two isprime tests in PROG line 286.",
+      "dependencies": "Nat.Prime is the ordinary natural-number primality predicate in Mathlib. The PROG line 288 enumeration cap is a computation limit and does not restrict the COMMENTS universal claim.",
+      "hypotheses": "The two independent premises (k - 1).Prime and (k + 1).Prime correspond to the conjunction of primality of both immediate neighbors in the source definition.",
+      "nonvacuity": "The first displayed term 18 has prime neighbors 17 and 19 and the documented gcd of three, witnessing simultaneous satisfiability of the conditions.",
+      "quantifiers": "The target starts with ∀ k : ℕ, matching every number k in the sequence defined by NAME, without a finite upper bound or extra restriction on the twin prime pair.",
+      "scope_and_credit": "The twin prime average condition comes from NAME line 131 and PROG line 286 of OEIS A394399. The upstream claim quantifies over the identical natural centers.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The example k = 5652 has divisor sum 14378 and gcd 2 and so is excluded. Small natural numbers that fail either primality premise cannot impose spurious gcd obligations.",
+      "clause": "gcd-three",
+      "conclusion": "The equality is a premise of the COMMENTS implication. The required result derives the twice-square form for each k satisfying all three premises.",
+      "definitions": "Nat.gcd k (sigma 1 k) is the greatest common divisor of the center and the sum of its positive divisors, matching gcd(k, divisor_sigma(k)) in the original program.",
+      "dependencies": "Both Nat.gcd and ArithmeticFunction.sigma are furnished by Mathlib. The source equality is directly transcribed without auxiliary number-theoretic assumptions.",
+      "hypotheses": "The hypothesis is equality with the integer three. It is stronger than merely requiring a prime gcd and is exactly the equality in the NAME and PROG fields.",
+      "nonvacuity": "The example k = 18 has divisor sum 39 and gcd three, confirming that the exact equality is achievable simultaneously with prime neighbors.",
+      "quantifiers": "The gcd requirement is conditional on the same universally quantified k and is required for every included center. No additional quantified witness or bound appears in the filter.",
+      "scope_and_credit": "OEIS NAME and PROG define gcd three. CROSSREFS separately conjectures an intersection involving a prime gcd, with reverse inclusion outside this target.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Since a qualifying k is at least three, equality forces a positive witness m. Permitting zero in the natural-number witness domain therefore has no effect on the source claim.",
+      "clause": "twice-square",
+      "conclusion": "COMMENTS line 200 says every term is twice a perfect square. The Lean conclusion ∃ m : ℕ, k = 2 * m ^ 2 gives precisely this necessary form.",
+      "definitions": "The exponent two applies to m only, and multiplication by two is outside the square. The source form 2*m^2 agrees exactly with 2 * m ^ 2 in Target.lean.",
+      "dependencies": "The conclusion is expressed with Mathlib natural multiplication and exponentiation. The fixed upstream result is a theorem of claim with precisely this conclusion and all three antecedents.",
+      "hypotheses": "The antecedent has the two neighbor primality conditions and gcd equal to three. There is no square hypothesis or other extra precondition on k.",
+      "nonvacuity": "OEIS explicitly lists k = 18 with m = 3 in EXAMPLE line 248. This gives an admissible instance of both the membership and conclusion.",
+      "quantifiers": "The conclusion is an existential natural m for every natural k satisfying the three premises. The witness may depend on k and no uniform m is required.",
+      "scope_and_credit": "The COMMENTS conjecture is credited to the OEIS entry by Aied Sulaiman. The full fixed Trureturing result proves this implication, with no converse or infinitude result asserted by the claim.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At k = 3, k+1 = 4 is composite. At k = 4, prime neighbors 3 and 5 are possible, but sigma(4) = 7 gives gcd one, so the source excludes it.",
+      "clause": "boundary",
+      "conclusion": "No additional bound needs to be stated in the Lean target to recover the source membership and conclusion. The target retains the entire implication for every natural k.",
+      "definitions": "Mathlib natural subtraction is truncated at zero, but on k ≥ 3 it coincides with ordinary subtraction. The sigma function is the positive-divisor sum on all qualifying k.",
+      "dependencies": "The boundary handling is intrinsic to Nat.Prime, subtraction and the divisor-sum definition. The fixed proof explicitly treats k = 3 and k = 4 in lines 42–56.",
+      "hypotheses": "Primality of k−1 implies k−1 ≥ 2 and hence k ≥ 3. The README correctly describes a consequence of the existing assumptions, without demanding an extra independent premise.",
+      "nonvacuity": "The source example 18 satisfies the derived bound and the remaining exact conditions, so the boundary treatment does not render the implication vacuous.",
+      "quantifiers": "All natural k are included in the outer quantification, and the conditional theorem automatically excludes impossible values below three through primality of k−1.",
+      "scope_and_credit": "The README boundary clarification is a faithful formalization detail supported by the source membership tests. The fixed result is universal and has no additional lower-bound premise.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "f421d6a1ffd7ceb2b5dd7f3e2d30ce46a919eee750b1f72c56cf4f8ccee2c401",
+  "repository": "lean4human/L4H-20261210-161201-7102-SulaimanA394399TwinPrimeSigmaGcdThree",
+  "reviewer_operation": "site-review-YcvLBoo03UI2-sEeH3mle5RrTPMGRzqhDJJLJZyzky8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The entire assigned conjecture is covered by NAME line 131, COMMENTS line 200 and PROG line 286 of the preserved OEIS HTML. The frozen manuscript states the positive-divisor sum, universal natural center, both primality conditions, exact gcd equality and existential twice-square conclusion. Each appears in the frozen Lean target. The lower bound is derived from primality, so extending the binder to all natural numbers does not alter the source domain. The illustrative enumeration is finite but the conjecture is unbounded. CROSSREFS line 306 adds a distinct reverse inclusion and archive Triage line 43 adds a distinct infinitude question. Both are recorded separately. AUTHOR line 344 provides the entry attribution, and the fixed Trureturing declaration is independently credited for the full forward implication. The same-version publication readback preserves the original-conjecture and prior-solution reference roles, and both translated statements and their formulas match the frozen proposition.",
+  "source_digest": "331c2adb5cc7157b8e4efdc78843b1e06431eec4255731b1e5f914711dc5b4ae",
+  "target_id": "proposition"
+}
